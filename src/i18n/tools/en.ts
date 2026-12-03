@@ -2740,7 +2740,7 @@ export const enTools: Record<string, LocalizedToolItem> = {
     tagline: "Remove the background from up to 50 photos at once with AI that runs on your device, and download them in one ZIP.",
     intro: "Bulk Remove Background removes the background from many photos in one go, such as a set of product shots for an online shop or a team's profile photos. It uses the same AI models as Remove Background and runs in your browser, so the photos are never uploaded. Add up to 50 photos, choose Fast or Best quality, and they are processed one after another. Keep the results transparent or put them on a solid color, then save each one separately or all of them in one ZIP.",
     seoTitle: "Bulk Background Remover – Up to 50 Photos, Free",
-    seoDescription: "Remove the background from up to 50 photos at once, for free. The AI runs in your browser, so photos stay on your device. Transparent PNG or a color, in one ZIP.",
+    seoDescription: "Remove the background from up to 50 photos at once, free. The AI runs in your browser, so photos stay on your device. Transparent PNG or a color, in one ZIP.",
     keywords: [
       "bulk background remover",
       "remove background from multiple images",
