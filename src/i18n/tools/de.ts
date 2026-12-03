@@ -2878,7 +2878,7 @@ export const deTools: Record<string, LocalizedToolItem> = {
       {
         question: "Liegt die Datei wirklich unter dem Limit?",
         answer:
-          "Ja. Das Tool prüft die Größe der tatsächlich erzeugten Datei und zeigt nur dann eine Erfolgsmeldung, wenn sie unter deinem Limit liegt. Es rechnet 1 KB als 1.024 Byte, so wie Windows und die meisten Formulare, die Datei liegt also auch dann unter dem Limit, wenn ein Formular 1 KB als 1.000 Byte zählt.",
+          "Ja. Das Tool prüft die Größe der tatsächlich erzeugten Datei und zeigt nur dann eine Erfolgsmeldung, wenn sie unter deinem Limit liegt. Es rechnet 1 KB als 1.000 Byte, die strengere der beiden Zählweisen, die Datei liegt also auch dann unter dem Limit, wenn ein Formular wie Windows 1 KB als 1.024 Byte zählt.",
       },
       {
         question: "Warum haben sich die Abmessungen meines Fotos geändert?",

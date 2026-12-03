@@ -6,7 +6,7 @@ export const newToolStrings = {
   'ctl.kb.custom': 'Or type a limit in KB',
   'ctl.kb.unitKb': 'KB',
   'ctl.kb.unitMb': 'MB',
-  'ctl.kb.kbNote': '1 KB = 1,024 bytes, the way Windows and most upload forms count.',
+  'ctl.kb.kbNote': '1 KB is counted as 1,000 bytes, so the file is under the limit whether a form counts 1,000 or 1,024 bytes.',
   'ctl.kb.dimensions': 'Dimensions',
   'ctl.kb.dimKeep': 'Keep size',
   'ctl.kb.dimKeepNote': 'Made smaller only if the size limit needs it.',

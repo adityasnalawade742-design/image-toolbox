@@ -2882,7 +2882,7 @@ export const itTools: Record<string, LocalizedToolItem> = {
       {
         question: "Il file sarà davvero sotto il limite?",
         answer:
-          "Sì. Lo strumento controlla il peso del file reale che crea e mostra un messaggio di successo solo quando è sotto il tuo limite. Conta 1 KB come 1.024 byte, come fanno Windows e la maggior parte dei moduli, quindi il file è sotto il limite anche se un modulo conta 1 KB come 1.000 byte.",
+          "Sì. Lo strumento controlla il peso del file reale che crea e mostra un messaggio di successo solo quando è sotto il tuo limite. Conta 1 KB come 1.000 byte, il modo più rigoroso dei due, quindi il file è sotto il limite anche se un modulo conta 1 KB come 1.024 byte, come fa Windows.",
       },
       {
         question: "Perché sono cambiate le dimensioni della foto?",

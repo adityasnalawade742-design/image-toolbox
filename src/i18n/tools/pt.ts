@@ -2882,7 +2882,7 @@ export const ptTools: Record<string, LocalizedToolItem> = {
       {
         question: "O arquivo vai mesmo ficar abaixo do limite?",
         answer:
-          "Sim. A ferramenta confere o tamanho do arquivo real que cria e só mostra uma mensagem de sucesso quando ele está abaixo do seu limite. Ela conta 1 KB como 1.024 bytes, como fazem o Windows e a maioria dos formulários, então o arquivo também fica abaixo do limite se um formulário contar 1 KB como 1.000 bytes.",
+          "Sim. A ferramenta confere o tamanho do arquivo real que cria e só mostra uma mensagem de sucesso quando ele está abaixo do seu limite. Ela conta 1 KB como 1.000 bytes, a mais rigorosa das duas formas, então o arquivo também fica abaixo do limite se um formulário contar 1 KB como 1.024 bytes, como faz o Windows.",
       },
       {
         question: "Por que as dimensões da minha foto mudaram?",

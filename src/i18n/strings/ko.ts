@@ -761,7 +761,7 @@ export const strings = {
   'ctl.kb.custom': '또는 KB 단위로 직접 입력',
   'ctl.kb.unitKb': 'KB',
   'ctl.kb.unitMb': 'MB',
-  'ctl.kb.kbNote': '1 KB = 1,024바이트. Windows와 대부분의 업로드 양식이 계산하는 방식이에요.',
+  'ctl.kb.kbNote': '1 KB를 1,000바이트로 계산하므로, 1,000바이트와 1,024바이트 중 어느 쪽으로 계산하는 양식에서도 제한보다 작아요.',
   'ctl.kb.dimensions': '가로세로 크기',
   'ctl.kb.dimKeep': '원래 크기',
   'ctl.kb.dimKeepNote': '용량 제한에 맞추는 데 필요할 때만 줄여요.',

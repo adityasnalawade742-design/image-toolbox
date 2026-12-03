@@ -766,7 +766,7 @@ export const strings = {
   'ctl.kb.custom': 'またはKB単位で上限を入力',
   'ctl.kb.unitKb': 'KB',
   'ctl.kb.unitMb': 'MB',
-  'ctl.kb.kbNote': '1 KB = 1,024バイト。Windowsや多くのアップロードフォームと同じ数え方です。',
+  'ctl.kb.kbNote': '1 KBを1,000バイトとして数えるため、1,000バイトと1,024バイトのどちらで数えるフォームでも上限以下になります。',
   'ctl.kb.dimensions': '縦横サイズ',
   'ctl.kb.dimKeep': '元のサイズ',
   'ctl.kb.dimKeepNote': '上限に収めるために必要な場合だけ縮小します。',

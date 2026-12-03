@@ -761,7 +761,7 @@ export const strings = {
   'ctl.kb.custom': 'Atau ketik batas dalam KB',
   'ctl.kb.unitKb': 'KB',
   'ctl.kb.unitMb': 'MB',
-  'ctl.kb.kbNote': '1 KB = 1.024 byte, sama seperti cara Windows dan sebagian besar formulir unggahan menghitung.',
+  'ctl.kb.kbNote': '1 KB dihitung sebagai 1.000 byte, jadi file tetap di bawah batas, baik formulir menghitung 1.000 maupun 1.024 byte.',
   'ctl.kb.dimensions': 'Dimensi',
   'ctl.kb.dimKeep': 'Ukuran asli',
   'ctl.kb.dimKeepNote': 'Diperkecil hanya jika batas ukuran memerlukannya.',
