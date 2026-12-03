@@ -67,6 +67,16 @@ const KNOWN: Record<string, DocErrorCode> = {
   timeout: 'timeout',
 };
 
+/**
+ * What went wrong with a job: the error the Worker or the server named in its JSON answer, or else one read from the
+ * status. Cloud Run answers 429 in plain text when every instance is busy ("no available instance"), which is the
+ * server being full, not the file being bad
+ */
+export function docErrorCode(status: number, error?: string): DocErrorCode {
+  if (error && KNOWN[error]) return KNOWN[error];
+  return status === 413 ? 'too_large' : status === 503 || status === 429 ? 'busy' : 'failed';
+}
+
 export function runDocJob(
   endpoint: DocEndpoint,
   file: File,
@@ -96,13 +106,13 @@ export function runDocJob(
         resolve({ blob: xhr.response, sizeBefore: num('X-Size-Before'), sizeAfter: num('X-Size-After'), partial: xhr.getResponseHeader('X-Repair') === 'partial', keptForms: xhr.getResponseHeader('X-Kept-Forms') === '1' });
         return;
       }
-      let code: DocErrorCode = xhr.status === 413 ? 'too_large' : xhr.status === 503 ? 'busy' : 'failed';
+      let error: string | undefined;
       try {
-        const body = JSON.parse(await (xhr.response as Blob).text());
-        code = KNOWN[body.error] || code;
+        error = JSON.parse(await (xhr.response as Blob).text()).error;
       } catch {
         // not JSON
       }
+      const code = docErrorCode(xhr.status, error);
       if (code === 'offline') healthCache = { ok: false, at: Date.now() };
       reject(new DocError(code));
     };
