@@ -153,6 +153,17 @@
     color: #141414;
   }
 
+  /* Process yellow is the same in both themes, so whatever sits on it keeps the light theme's key-black ink, as the
+     selection does. Resetting the tokens covers text, rules, buttons and icons inside at once (the language banner;
+     the page-number preview, which also sits on a white PDF page) */
+  .on-yellow {
+    color-scheme: light;
+    --paper: 251 251 249;
+    --paper-bright: 255 255 255;
+    --process-key: 20 20 20;
+    --ink: 20 20 20;
+  }
+
   /* Every measurement reads in tabular figures */
   .font-mono,
   [data-measure] {

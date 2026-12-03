@@ -53,7 +53,7 @@ export function LanguageBanner({ currentLocale = 'en', currentSlug = '' }: Props
   };
 
   return (
-    <aside lang={suggestion} aria-labelledby="lang-banner-text" className="bg-process-yellow text-ink border-b border-ink">
+    <aside lang={suggestion} aria-labelledby="lang-banner-text" className="on-yellow bg-process-yellow text-ink border-b border-ink">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-4 text-[15px]">
         <span id="lang-banner-text">{phrase(suggestion, 'banner.available', languageName)}</span>
         <div className="flex items-center gap-1 shrink-0">
