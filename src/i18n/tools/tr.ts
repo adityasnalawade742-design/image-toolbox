@@ -2748,7 +2748,7 @@ export const trTools: Record<string, LocalizedToolItem> = {
     tagline: "Cihazınızda çalışan bir yapay zekâyla 50 fotoğrafa kadar arka planı bir kerede kaldırın ve hepsini tek bir ZIP olarak indirin.",
     intro: "Toplu Arka Plan Kaldırma, bir internet mağazasının ürün fotoğrafları ya da bir ekibin profil fotoğrafları gibi çok sayıda fotoğrafın arka planını tek seferde kaldırır. Arka Plan Kaldırma ile aynı yapay zekâ modellerini tarayıcınızda çalıştırır; fotoğraflar hiçbir zaman yüklenmez. 50 fotoğrafa kadar ekleyin, Hızlı veya En iyi kalite'yi seçin; fotoğraflar sırayla tek tek işlenir. Sonuçları saydam bırakın ya da düz bir renk ekleyin, ardından tek tek veya hepsini tek bir ZIP olarak kaydedin.",
     seoTitle: "Birden Çok Resmin Arka Planını Kaldırın – Ücretsiz",
-    seoDescription: "50 fotoğrafa kadar arka planı bir kerede, ücretsiz kaldırın. Yapay zekâ tarayıcınızda çalışır, fotoğraflar cihazınızda kalır. Saydam PNG veya renkli, tek ZIP'te.",
+    seoDescription: "50 fotoğrafa kadar arka planı bir kerede, ücretsiz kaldırın. Yapay zekâ tarayıcıda çalışır, fotoğraflar cihazınızda kalır. Saydam PNG veya renkli, tek ZIP'te.",
     keywords: [
       "toplu arka plan kaldırma",
       "birden fazla resmin arka planını kaldırma",
@@ -4134,7 +4134,7 @@ export const trTools: Record<string, LocalizedToolItem> = {
       "PDF'ten JPG'ye aracı, bir PDF'in sayfalarını paylaşabileceğiniz, sohbette gönderebileceğiniz, bir slayta ekleyebileceğiniz veya yalnızca resim kabul eden bir forma yükleyebileceğiniz resimlere dönüştürür. Küçük dosyalar için JPG'yi, keskin metin için PNG'yi seçin ve çözünürlüğü belirleyin: ekranlar için 72 dpi, çoğu kullanım için 150 dpi, baskı için 300 dpi. Tek bir sayfayı veya tüm sayfaları tek seferde bir ZIP dosyası olarak indirin. PDF cihazınızda tarayıcınız tarafından açılır, bu yüzden özel belgeler asla yüklenmez.",
     seoTitle: "PDF JPG Çevirme – Tüm Sayfalar, Ücretsiz",
     seoDescription:
-      "PDF sayfalarını tarayıcınızda JPG veya PNG resimlere dönüştürün. 72–600 dpi seçin; bir sayfayı, seçtiklerinizi ya da hepsini ZIP olarak indirin. Ücretsiz, yükleme yok.",
+      "PDF sayfalarını tarayıcınızda JPG veya PNG'ye dönüştürün. 72–600 dpi seçin; bir sayfayı, seçtiklerinizi ya da hepsini ZIP olarak indirin. Ücretsiz, yükleme yok.",
     keywords: [
       "pdf jpg çevirme",
       "pdf'i resme dönüştürme",
@@ -11038,7 +11038,7 @@ export const trTools: Record<string, LocalizedToolItem> = {
     tagline: "Küçük veya bulanık bir resmi cihazınızda çalışan yapay zekâ ile 2x veya 4x büyütün; bulanıklık yerine keskin ayrıntılar elde edin.",
     intro: "Yapay Zekâ ile Resim Büyütme, bir resmi aynı anda hem büyütür hem de netleştirir. Normal boyutlandırma yalnızca pikselleri gerer, bu yüzden büyütülen fotoğraf yumuşak görünür. Bu araç, gerçek fotoğraflarla eğitilmiş bir yapay zekâ modeli olan Real-ESRGAN'ı kullanarak kenarları ve ince ayrıntıları yeni boyutta yeniden çizer; bulanıklığı ve JPEG bloklarını da temizler. Bilgisayarda veya Android telefonda Chrome ya da Edge ile cihazınızın ekran kartında çalışır, bu yüzden resimleriniz asla yüklenmez. 2x veya 4x'i seçin, herhangi bir kısmı tam boyutta normal büyütmeyle karşılaştırın ve sonucu resmin kendi formatında indirin.",
     seoTitle: "Yapay Zekâ ile Resim Büyütme – 2x veya 4x, Ücretsiz",
-    seoDescription: "Resimleri yapay zekâ ile ücretsiz 2x veya 4x büyütün. Normal boyutlandırmadan daha keskin kenarlar ve ayrıntılar; yükleme yok, Chrome veya Edge'de cihazınızda çalışır.",
+    seoDescription: "Resimleri yapay zekâ ile ücretsiz 2x veya 4x büyütün. Basit büyütmeden daha keskin kenarlar ve ayrıntılar; yükleme yok, Chrome veya Edge'de cihazda çalışır.",
     keywords: [
       "yapay zeka ile resim büyütme",
       "resim kalitesini artırma",

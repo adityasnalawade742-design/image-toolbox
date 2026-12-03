@@ -2748,7 +2748,7 @@ export const frTools: Record<string, LocalizedToolItem> = {
     tagline: "Supprimez l’arrière-plan d’un maximum de 50 photos à la fois avec une IA qui fonctionne sur votre appareil, puis téléchargez-les dans un ZIP.",
     intro: "Cet outil supprime l’arrière-plan de nombreuses photos en une seule fois, par exemple une série de photos produit pour une boutique en ligne ou les photos de profil d’une équipe. Il utilise les mêmes modèles d’IA que Supprimer l’arrière-plan et fonctionne dans votre navigateur : les photos ne sont jamais envoyées. Ajoutez jusqu’à 50 photos, choisissez Rapide ou Qualité maximale, et elles sont traitées l’une après l’autre. Gardez un fond transparent ou une couleur unie, puis enregistrez chaque photo séparément ou toutes dans un ZIP.",
     seoTitle: "Supprimer l’arrière-plan de plusieurs images – Gratuit",
-    seoDescription: "Supprimez l’arrière-plan de 50 photos à la fois, gratuitement. L’IA tourne dans votre navigateur : vos photos restent chez vous. PNG transparent ou en couleur, en ZIP.",
+    seoDescription: "Supprimez l’arrière-plan de 50 photos à la fois, gratuitement. L’IA tourne dans le navigateur : vos photos restent chez vous. PNG transparent ou coloré, en ZIP.",
     keywords: [
       "supprimer arrière-plan plusieurs images",
       "détourer plusieurs photos",

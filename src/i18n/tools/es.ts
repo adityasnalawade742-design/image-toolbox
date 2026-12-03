@@ -2748,7 +2748,7 @@ export const esTools: Record<string, LocalizedToolItem> = {
     tagline: "Quita el fondo de hasta 50 fotos a la vez con una IA que funciona en tu dispositivo y descárgalas en un ZIP.",
     intro: "Quitar fondo por lotes elimina el fondo de muchas fotos de una vez, por ejemplo una serie de fotos de producto para una tienda online o las fotos de perfil de un equipo. Usa los mismos modelos de IA que Quitar fondo y funciona en tu navegador, así que las fotos nunca se suben. Añade hasta 50 fotos, elige Rápido o Máxima calidad y se procesan una tras otra. Deja los resultados transparentes o ponles un color de fondo, y guárdalos uno a uno o todos en un ZIP.",
     seoTitle: "Quitar fondo de varias imágenes a la vez – Gratis",
-    seoDescription: "Quita el fondo de hasta 50 fotos a la vez, gratis. La IA funciona en tu navegador, así que las fotos se quedan en tu dispositivo. PNG transparente o con color, en un ZIP.",
+    seoDescription: "Quita el fondo de hasta 50 fotos a la vez, gratis. La IA funciona en tu navegador: las fotos no salen de tu equipo. PNG transparente o con color, en un ZIP.",
     keywords: [
       "quitar fondo varias imagenes",
       "quitar fondo por lotes",
@@ -4128,7 +4128,7 @@ export const esTools: Record<string, LocalizedToolItem> = {
       "PDF a JPG convierte las páginas de un PDF en imágenes que puedes publicar, compartir en un chat, insertar en una diapositiva o subir a un formulario que solo acepta imágenes. Elige JPG para archivos pequeños o PNG para texto nítido, y elige la resolución: 72 dpi para pantallas, 150 dpi para la mayoría de los usos o 300 dpi para imprimir. Descarga una sola página o todas a la vez en un archivo ZIP. Tu navegador abre el PDF en tu dispositivo, así que los documentos privados nunca se suben.",
     seoTitle: "PDF a JPG: convierte todas las páginas gratis",
     seoDescription:
-      "Convierte páginas PDF en imágenes JPG o PNG en tu navegador. Elige de 72 a 600 dpi y descarga una página, las que elijas o todas en un ZIP. Gratis, sin subir nada.",
+      "Convierte páginas PDF en JPG o PNG en tu navegador. Elige de 72 a 600 dpi y descarga una página, las que elijas o todas en un ZIP. Gratis, sin subir nada.",
     keywords: [
       "pdf a jpg",
       "pdf a imagen",

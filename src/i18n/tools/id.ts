@@ -4134,7 +4134,7 @@ export const idTools: Record<string, LocalizedToolItem> = {
       "PDF ke JPG mengubah halaman PDF menjadi gambar yang bisa Anda posting, bagikan di chat, masukkan ke slide, atau unggah ke formulir yang hanya menerima gambar. Pilih JPG untuk file kecil atau PNG untuk teks yang tajam, lalu pilih resolusinya: 72 dpi untuk layar, 150 dpi untuk sebagian besar keperluan, atau 300 dpi untuk mencetak. Unduh satu halaman atau semua halaman sekaligus dalam file ZIP. PDF dibuka oleh browser di perangkat Anda, jadi dokumen pribadi tidak pernah diunggah.",
     seoTitle: "PDF ke JPG – Ubah Setiap Halaman Jadi Gambar, Gratis",
     seoDescription:
-      "Ubah halaman PDF menjadi gambar JPG atau PNG di browser. Pilih 72 hingga 600 dpi dan unduh satu halaman, halaman pilihan, atau semuanya dalam ZIP. Gratis, tanpa unggah.",
+      "Ubah halaman PDF menjadi JPG atau PNG di browser. Pilih 72–600 dpi dan unduh satu halaman, halaman pilihan, atau semuanya dalam ZIP. Gratis, tanpa unggah.",
     keywords: [
       "pdf ke jpg",
       "pdf ke gambar",

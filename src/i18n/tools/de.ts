@@ -2748,7 +2748,7 @@ export const deTools: Record<string, LocalizedToolItem> = {
     tagline: "Entferne den Hintergrund von bis zu 50 Fotos auf einmal mit einer KI auf deinem Gerät und lade alle in einer ZIP-Datei herunter.",
     intro: "Damit entfernst du den Hintergrund vieler Fotos in einem Durchgang, etwa bei Produktfotos für einen Onlineshop oder den Profilbildern eines Teams. Es nutzt dieselben KI-Modelle wie „Hintergrund entfernen“ und läuft in deinem Browser, die Fotos werden also nie hochgeladen. Füge bis zu 50 Fotos hinzu, wähle „Schnell“ oder „Beste Qualität“, und sie werden nacheinander bearbeitet. Lass die Ergebnisse transparent oder setze eine Farbe dahinter und speichere sie einzeln oder alle in einer ZIP-Datei.",
     seoTitle: "Hintergrund von vielen Bildern entfernen – kostenlos",
-    seoDescription: "Entferne den Hintergrund von bis zu 50 Fotos auf einmal, kostenlos. Die KI läuft in deinem Browser, die Fotos bleiben auf deinem Gerät. Transparent oder farbig, als ZIP.",
+    seoDescription: "Entferne den Hintergrund von bis zu 50 Fotos auf einmal, kostenlos. Die KI läuft im Browser, die Fotos bleiben auf dem Gerät. Transparent oder farbig, als ZIP.",
     keywords: [
       "hintergrund entfernen mehrere bilder",
       "hintergrund entfernen stapelverarbeitung",

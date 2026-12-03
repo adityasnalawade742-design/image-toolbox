@@ -2748,7 +2748,7 @@ export const itTools: Record<string, LocalizedToolItem> = {
     tagline: "Rimuovi lo sfondo da un massimo di 50 foto alla volta con un’IA che funziona sul tuo dispositivo e scaricale in un unico ZIP.",
     intro: "Rimuovi sfondo in blocco elimina lo sfondo di molte foto in una volta sola, per esempio una serie di foto prodotto per un negozio online o le foto profilo di un team. Usa gli stessi modelli di IA di Rimuovi sfondo e funziona nel browser, quindi le foto non vengono mai caricate. Aggiungi fino a 50 foto, scegli Veloce o Massima qualità e vengono elaborate una dopo l’altra. Lascia il risultato trasparente o mettici dietro un colore, poi salva le foto una per una o tutte in un unico ZIP.",
     seoTitle: "Rimuovi lo sfondo da più immagini – Gratis",
-    seoDescription: "Rimuovi lo sfondo da un massimo di 50 foto alla volta, gratis. L’IA funziona nel browser, quindi le foto restano sul tuo dispositivo. PNG trasparente o a colori, in un ZIP.",
+    seoDescription: "Rimuovi lo sfondo da un massimo di 50 foto alla volta, gratis. L’IA funziona nel browser: le foto restano sul dispositivo. PNG trasparente o a colori, in ZIP.",
     keywords: [
       "rimuovere sfondo più immagini",
       "rimuovere sfondo in blocco",

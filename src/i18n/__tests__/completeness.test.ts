@@ -62,3 +62,14 @@ describe.each(targets)('Translation completeness: %s', (locale) => {
     expect(home.hero.title).not.toEqual(enHome.hero.title);
   });
 });
+
+// Search engines warn about descriptions outside this range. Bing counts characters in every language, so Japanese
+// and Korean need as many characters as English even though each one says more
+describe('Tool page meta descriptions', () => {
+  it.each(['en', ...LOCALES])('are 100 to 160 characters in %s', (locale) => {
+    const outside = Object.entries(getAllLocalizedTools(locale))
+      .map(([slug, item]) => [slug, [...item.seoDescription].length] as const)
+      .filter(([, n]) => n < 100 || n > 160);
+    expect(outside, `seoDescription length in tools/${locale}.ts`).toEqual([]);
+  });
+});
