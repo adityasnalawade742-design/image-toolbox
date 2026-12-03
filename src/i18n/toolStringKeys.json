@@ -3165,7 +3165,8 @@
    "ctl.qr.light",
    "ctl.qr.lowContrast",
    "ctl.qr.margin",
-   "ctl.qr.size"
+   "ctl.qr.size",
+   "ctl.qr.tooLong"
   ],
   "bulk-barcode-generator": [
    "ctl.barcode.addon",
@@ -3236,7 +3237,8 @@
    "ctl.qr.light",
    "ctl.qr.lowContrast",
    "ctl.qr.margin",
-   "ctl.qr.size"
+   "ctl.qr.size",
+   "ctl.qr.tooLong"
   ],
   "social-media-image-resizer": [
    "ctl.social.addText",
