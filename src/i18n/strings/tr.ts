@@ -761,7 +761,7 @@ export const strings = {
   'ctl.kb.custom': 'Veya KB cinsinden bir sınır yazın',
   'ctl.kb.unitKb': 'KB',
   'ctl.kb.unitMb': 'MB',
-  'ctl.kb.kbNote': '1 KB = 1.024 bayt; Windows ve çoğu yükleme formu böyle sayar.',
+  'ctl.kb.kbNote': '1 KB 1.000 bayt sayılır; böylece dosya, form 1.000 ya da 1.024 bayt saysa da sınırın altında kalır.',
   'ctl.kb.dimensions': 'Ölçüler',
   'ctl.kb.dimKeep': 'Ölçüleri koru',
   'ctl.kb.dimKeepNote': 'Yalnızca boyut sınırı gerektirirse küçültülür.',

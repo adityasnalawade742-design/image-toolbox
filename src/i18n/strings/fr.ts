@@ -758,7 +758,7 @@ export const strings = {
   'ctl.kb.custom': "Ou saisissez une limite en Ko",
   'ctl.kb.unitKb': "Ko",
   'ctl.kb.unitMb': "Mo",
-  'ctl.kb.kbNote': "1 Ko = 1 024 octets, comme le comptent Windows et la plupart des formulaires d’envoi.",
+  'ctl.kb.kbNote': '1 Ko est compté comme 1 000 octets : le fichier est sous la limite, que le formulaire compte 1 000 ou 1 024 octets.',
   'ctl.kb.dimensions': "Dimensions",
   'ctl.kb.dimKeep': "Garder la taille",
   'ctl.kb.dimKeepNote': "Réduite seulement si la limite de taille l’exige.",

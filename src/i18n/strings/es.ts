@@ -761,7 +761,7 @@ export const strings = {
   'ctl.kb.custom': 'O escribe un límite en KB',
   'ctl.kb.unitKb': 'KB',
   'ctl.kb.unitMb': 'MB',
-  'ctl.kb.kbNote': '1 KB = 1024 bytes, como cuentan Windows y la mayoría de los formularios de subida.',
+  'ctl.kb.kbNote': '1 KB se cuenta como 1000 bytes, así que el archivo queda bajo el límite tanto si el formulario cuenta 1000 como 1024 bytes.',
   'ctl.kb.dimensions': 'Dimensiones',
   'ctl.kb.dimKeep': 'Mantener tamaño',
   'ctl.kb.dimKeepNote': 'Solo se reduce si el límite de tamaño lo exige.',

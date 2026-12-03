@@ -761,7 +761,7 @@ export const strings = {
   'ctl.kb.custom': 'Oppure scrivi un limite in KB',
   'ctl.kb.unitKb': 'KB',
   'ctl.kb.unitMb': 'MB',
-  'ctl.kb.kbNote': '1 KB = 1.024 byte, come contano Windows e la maggior parte dei moduli di caricamento.',
+  'ctl.kb.kbNote': '1 KB è contato come 1.000 byte, quindi il file è sotto il limite sia per i moduli che contano 1.000 byte sia per quelli che ne contano 1.024.',
   'ctl.kb.dimensions': 'Dimensioni',
   'ctl.kb.dimKeep': 'Mantieni dimensioni',
   'ctl.kb.dimKeepNote': 'Ridotte solo se il limite di peso lo richiede.',

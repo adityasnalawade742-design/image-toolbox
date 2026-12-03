@@ -2882,7 +2882,7 @@ export const trTools: Record<string, LocalizedToolItem> = {
       {
         question: "Dosya gerçekten sınırın altında olacak mı?",
         answer:
-          "Evet. Araç oluşturduğu gerçek dosyanın boyutunu kontrol eder ve yalnızca sınırınızın altındaysa başarı mesajı gösterir. Windows ve çoğu form gibi 1 KB'ı 1.024 bayt olarak sayar; bu yüzden bir form 1 KB'ı 1.000 bayt olarak sayarsa dosya yine sınırın altında kalır.",
+          "Evet. Araç oluşturduğu gerçek dosyanın boyutunu kontrol eder ve yalnızca sınırınızın altındaysa başarı mesajı gösterir. 1 KB'ı daha katı olan yolla, 1.000 bayt olarak sayar; bu yüzden bir form Windows gibi 1 KB'ı 1.024 bayt olarak sayarsa dosya yine sınırın altında kalır.",
       },
       {
         question: "Fotoğrafımın ölçüleri neden değişti?",

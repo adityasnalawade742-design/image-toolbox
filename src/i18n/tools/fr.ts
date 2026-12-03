@@ -2878,7 +2878,7 @@ export const frTools: Record<string, LocalizedToolItem> = {
       {
         question: "Le fichier sera-t-il vraiment sous la limite ?",
         answer:
-          "Oui. L’outil vérifie la taille du fichier réellement créé et n’affiche un message de réussite que s’il est sous votre limite. Il compte 1 Ko comme 1 024 octets, comme Windows et la plupart des formulaires, donc le fichier est aussi sous la limite si un formulaire compte 1 Ko comme 1 000 octets.",
+          "Oui. L’outil vérifie la taille du fichier réellement créé et n’affiche un message de réussite que s’il est sous votre limite. Il compte 1 Ko comme 1 000 octets, la plus stricte des deux façons de compter, donc le fichier est aussi sous la limite si un formulaire compte 1 Ko comme 1 024 octets, comme Windows.",
       },
       {
         question: "Pourquoi les dimensions de ma photo ont-elles changé ?",

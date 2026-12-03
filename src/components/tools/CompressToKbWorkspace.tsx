@@ -12,7 +12,10 @@ import { outputFileName } from '../../lib/storage/fileNames';
 
 const ACCEPT = 'image/png,image/jpeg,image/webp,image/tiff,.tif,.tiff,image/heic,image/heif,.heic,.heif';
 // Sizes people are most often asked for by upload forms
-const KB_PRESETS = [10, 20, 30, 50, 100, 200, 500, 1024];
+const KB_PRESETS = [10, 20, 30, 50, 100, 200, 500, 1000];
+// Some forms count 1 KB as 1,024 bytes (as Windows does), others as 1,000. Aiming for 1,000 keeps the file under the
+// limit either way: a 20 KB result of 20,154 bytes would pass the first kind and be refused by the second
+const BYTES_PER_KB = 1000;
 type SizeMode = 'keep' | 'passport' | 'square' | 'custom';
 // 35 × 45 mm at 300 dpi, and 2 × 2 in at 300 dpi
 const SIZE_PRESETS: Record<'passport' | 'square', { width: number; height: number }> = {
@@ -23,9 +26,9 @@ const SIZE_PRESETS: Record<'passport' | 'square', { width: number; height: numbe
 
 export function CompressToKbWorkspace() {
   const t = useT();
-  // Forms and Windows count 1 KB as 1,024 bytes; using the same unit keeps results under their limit
+  // Shown the way Windows shows file sizes, so the number matches what people see in File Explorer
   const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} ${t('ctl.kb.unitKb')}`;
-  const kbLabel = (k: number) => (k >= 1024 ? `${k / 1024} ${t('ctl.kb.unitMb')}` : `${k} ${t('ctl.kb.unitKb')}`);
+  const kbLabel = (k: number) => (k >= 1000 ? `${k / 1000} ${t('ctl.kb.unitMb')}` : `${k} ${t('ctl.kb.unitKb')}`);
   const [source, setSource] = useState<LoadedImage | null>(null);
   const [targetKb, setTargetKb] = useState(50);
   const [customKb, setCustomKb] = useState('');
@@ -66,11 +69,11 @@ export function CompressToKbWorkspace() {
         // original is kept, with its metadata (camera, GPS) removed losslessly as the re-encoded file would have
         const type = source.file.type === 'image/jpg' ? 'image/jpeg' : source.file.type;
         let r: TargetResult & { kept?: boolean };
-        const clean = !exactSize && type === format && source.file.size <= targetKb * 1024 ? stripMetadata(new Uint8Array(await source.file.arrayBuffer())) : null;
-        if (clean && clean.length <= targetKb * 1024) {
+        const clean = !exactSize && type === format && source.file.size <= targetKb * BYTES_PER_KB ? stripMetadata(new Uint8Array(await source.file.arrayBuffer())) : null;
+        if (clean && clean.length <= targetKb * BYTES_PER_KB) {
           r = { blob: new Blob([clean as BlobPart], { type: format }), quality: 1, width: source.width, height: source.height, fits: true, kept: true };
         } else {
-          r = await compressToTarget(source.img, source.width, source.height, { maxBytes: targetKb * 1024, format, exactSize });
+          r = await compressToTarget(source.img, source.width, source.height, { maxBytes: targetKb * BYTES_PER_KB, format, exactSize });
         }
         if (id !== runId.current) return;
         setResult((prev) => {
@@ -223,13 +226,13 @@ export function CompressToKbWorkspace() {
                   type="number"
                   inputMode="numeric"
                   min={1}
-                  max={10240}
+                  max={10000}
                   placeholder={String(targetKb)}
                   value={customKb}
                   onChange={(e) => {
                     setCustomKb(e.target.value);
                     const v = parseInt(e.target.value, 10);
-                    if (v >= 1 && v <= 10240) setTargetKb(v);
+                    if (v >= 1 && v <= 10000) setTargetKb(v);
                   }}
                   className={numberClass}
                   data-measure

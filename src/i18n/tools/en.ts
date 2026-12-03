@@ -2867,7 +2867,7 @@ export const enTools: Record<string, LocalizedToolItem> = {
     "faqs": [
       {
         "question": "Will the file really be under the limit?",
-        "answer": "Yes. The tool checks the size of the actual file it creates, and only shows a success message when it is under your limit. It counts 1 KB as 1,024 bytes, the way Windows and most forms do, so the file is also under the limit if a form counts 1 KB as 1,000 bytes."
+        "answer": "Yes. The tool checks the size of the actual file it creates, and only shows a success message when it is under your limit. It counts 1 KB as 1,000 bytes, the stricter of the two ways forms count, so the file is also under the limit on forms that count 1 KB as 1,024 bytes, as Windows does."
       },
       {
         "question": "Why did the dimensions of my photo change?",

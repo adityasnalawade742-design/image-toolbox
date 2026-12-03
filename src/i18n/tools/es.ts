@@ -2878,7 +2878,7 @@ export const esTools: Record<string, LocalizedToolItem> = {
       {
         question: "¿El archivo quedará de verdad por debajo del límite?",
         answer:
-          "Sí. La herramienta comprueba el tamaño del archivo real que crea y solo muestra un mensaje de éxito cuando está por debajo de tu límite. Cuenta 1 KB como 1024 bytes, como hacen Windows y la mayoría de los formularios, así que el archivo también queda por debajo del límite si un formulario cuenta 1 KB como 1000 bytes.",
+          "Sí. La herramienta comprueba el tamaño del archivo real que crea y solo muestra un mensaje de éxito cuando está por debajo de tu límite. Cuenta 1 KB como 1000 bytes, la más estricta de las dos formas de contar, así que el archivo también queda por debajo del límite si un formulario cuenta 1 KB como 1024 bytes, como Windows.",
       },
       {
         question: "¿Por qué cambiaron las dimensiones de mi foto?",

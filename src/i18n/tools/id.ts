@@ -2882,7 +2882,7 @@ export const idTools: Record<string, LocalizedToolItem> = {
       {
         question: "Apakah file benar-benar di bawah batas?",
         answer:
-          "Ya. Alat ini memeriksa ukuran file sungguhan yang dibuatnya, dan hanya menampilkan pesan berhasil jika ukurannya di bawah batas Anda. 1 KB dihitung sebagai 1.024 byte, seperti cara Windows dan sebagian besar formulir menghitung, jadi file juga di bawah batas jika formulir menghitung 1 KB sebagai 1.000 byte.",
+          "Ya. Alat ini memeriksa ukuran file sungguhan yang dibuatnya, dan hanya menampilkan pesan berhasil jika ukurannya di bawah batas Anda. 1 KB dihitung sebagai 1.000 byte, cara yang lebih ketat dari keduanya, jadi file juga di bawah batas jika formulir menghitung 1 KB sebagai 1.024 byte seperti Windows.",
       },
       {
         question: "Kenapa dimensi foto saya berubah?",

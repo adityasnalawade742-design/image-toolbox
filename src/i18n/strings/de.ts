@@ -761,7 +761,7 @@ export const strings = {
   'ctl.kb.custom': 'Oder Limit in KB eingeben',
   'ctl.kb.unitKb': 'KB',
   'ctl.kb.unitMb': 'MB',
-  'ctl.kb.kbNote': '1 KB = 1.024 Byte, so wie Windows und die meisten Upload-Formulare zählen.',
+  'ctl.kb.kbNote': '1 KB wird als 1.000 Byte gezählt, so liegt die Datei unter dem Limit, ob ein Formular mit 1.000 oder 1.024 Byte rechnet.',
   'ctl.kb.dimensions': 'Abmessungen',
   'ctl.kb.dimKeep': 'Größe beibehalten',
   'ctl.kb.dimKeepNote': 'Wird nur verkleinert, wenn das Größenlimit es verlangt.',
