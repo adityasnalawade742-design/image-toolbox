@@ -9,6 +9,9 @@ import { checkBarcode, SYMBOLOGIES, SYMBOLOGY_ORDER, type Symbology } from '../.
 import { useProblemText } from './BarcodeGeneratorWorkspace';
 import type { Paper } from '../../../lib/qr/sheet';
 import { colorProblem } from '../../../lib/qr/colors';
+import { fitsInQr } from '../../../lib/qr/capacity';
+import { twoDProblem } from '../../../lib/barcode/capacity';
+import type { BarcodeStyle, CheckedCode } from '../../../lib/barcode/render';
 
 type CodeType = 'qr' | Symbology;
 const MAX_LINES = 1000;
@@ -54,6 +57,20 @@ export function BulkCodesWorkspace({ defaultType = 'qr' }: { defaultType?: CodeT
   const [status, setStatus] = useState('');
   const [error, setError] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  // The QR library, loaded with the page's QR type: it says exactly whether a very long line fits in one code, so a
+  // line that doesn't is marked before anything is made, instead of stopping the whole batch
+  const [qrCreate, setQrCreate] = useState<Parameters<typeof fitsInQr>[2]>();
+  useEffect(() => {
+    if (type !== 'qr' || qrCreate) return;
+    import('qrcode').then(({ default: QRCode }) => setQrCreate(() => QRCode.create)).catch(() => {});
+  }, [type, qrCreate]);
+  // The same for 2D barcodes, whose limit is in bytes: the barcode renderer tries a very long line once
+  const [svgOf, setSvgOf] = useState<(code: CheckedCode) => unknown>();
+  useEffect(() => {
+    if (type === 'qr' || svgOf) return;
+    const style: BarcodeStyle = { scale: 1, heightMm: 15, showText: false, bar: '#000000', background: '#ffffff' };
+    import('../../../lib/barcode/render').then(({ barcodeSvg }) => setSvgOf(() => (code: CheckedCode) => barcodeSvg(code, style))).catch(() => {});
+  }, [type, svgOf]);
 
   const lines = useMemo<Line[]>(() => {
     const out: Line[] = [];
@@ -70,16 +87,20 @@ export function BulkCodesWorkspace({ defaultType = 'qr' }: { defaultType?: CodeT
         }
       }
       if (type === 'qr') {
-        out.push({ n: i + 1, name, data, encode: data ? { bwipType: 'qr', data } : undefined, problem: data ? null : t('ctl.bulkcode.emptyLine') });
+        const problem = !data ? t('ctl.bulkcode.emptyLine') : fitsInQr(data, level, qrCreate) ? null : t('ctl.qr.tooLong');
+        out.push({ n: i + 1, name, data, encode: problem ? undefined : { bwipType: 'qr', data }, problem });
       } else {
         const c = checkBarcode(type, data);
-        out.push({ n: i + 1, name, data, encode: c.ok ? { bwipType: c.bwipType, data: c.data, parse: c.parse } : undefined, problem: c.ok ? null : problemText(c, type) || t('ctl.bulkcode.emptyLine') });
+        const code = c.ok ? { bwipType: c.bwipType, data: c.data, parse: c.parse } : undefined;
+        const tooBig = code && SYMBOLOGIES[type].twoD ? twoDProblem(code.data, svgOf && ((d) => svgOf({ ...code, data: d }))) : null;
+        const problem = tooBig ? t('ctl.barcode.errEncode', { type: SYMBOLOGIES[type].label, detail: tooBig }) : c.ok ? null : problemText(c, type) || t('ctl.bulkcode.emptyLine');
+        out.push({ n: i + 1, name, data, encode: problem ? undefined : code, problem });
       }
     });
     return out;
     // problemText and t only translate
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text, named, type]);
+  }, [text, named, type, level, qrCreate, svgOf]);
   const good = lines.filter((l) => l.encode);
   const bad = lines.filter((l) => !l.encode);
   const tooMany = text.split(/\r?\n/).filter((l) => l.trim()).length > MAX_LINES;

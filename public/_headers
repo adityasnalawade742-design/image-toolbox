@@ -12,3 +12,8 @@
 # Model files live under versioned paths, so they never change once published
 /models/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Scripts, styles and fonts built by Astro have the content's hash in their names: a changed file gets a new name,
+# so browsers can keep them for a year instead of re-checking each one on every page
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
