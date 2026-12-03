@@ -242,7 +242,7 @@ Chosen by the owner on 2026-11-23 over a warm "negative proof" variant. Every co
 - **The one solid block** (Download, "Choose a file") becomes the light `#e6e8eb` block with dark text: the rule holds, inverted.
 - **Process inks stay** (magenta lifted slightly to `#f02891`), so the colour bar, the category marks and the wordmark read the same in both themes. Status colors and category-tint inks are lighter shades that keep 6.7:1 or more on their grounds; tints are deep shades of the same hues.
 - **Focus** is `#5cc6f0` (9:1). Registration plates blend with `screen` instead of `multiply`.
-- **Not themed:** anything that represents the user's output stays true to it: PDF page previews and white page backgrounds, default text and stroke colors, and overlays drawn on the image. The text selection stays process yellow with key-black text.
+- **Not themed:** anything that represents the user's output stays true to it: PDF page previews and white page backgrounds, default text and stroke colors, and overlays drawn on the image. The text selection stays process yellow with key-black text, and so does anything else on process yellow (the language banner, the page-number preview): the `on-yellow` class resets the ink tokens to the light theme inside it.
 
 **Choosing the theme.** An inline script in `BaseLayout.astro` sets `data-theme` before first paint: the visitor's choice (`localStorage` `tf-theme`) or else `prefers-color-scheme`, followed live. The header's ruled sun/moon button (`aria-pressed` = dark) flips it; choosing what the device already shows clears the stored choice, so the page follows the device again. `theme-color` follows the theme.
 

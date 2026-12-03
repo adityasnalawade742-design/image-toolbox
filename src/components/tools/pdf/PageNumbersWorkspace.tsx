@@ -176,7 +176,7 @@ export function PageNumbersWorkspace() {
             return (
               <span
                 aria-hidden="true"
-                className="absolute font-sans text-ink bg-process-yellow/40 px-0.5 pointer-events-none leading-none"
+                className="on-yellow absolute font-sans text-ink bg-process-yellow/40 px-0.5 pointer-events-none leading-none"
                 style={{
                   fontSize: Math.max(7, fontSize * k),
                   [v === 'bottom' ? 'bottom' : 'top']: pad,
