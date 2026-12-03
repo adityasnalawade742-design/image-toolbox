@@ -3,6 +3,7 @@ import type { LocalizedHomeData } from '../types';
 export const koHome: LocalizedHomeData = {
   hero: {
     seoTitle: '무료 온라인 이미지·PDF 도구',
+    seoDescription: '무료 이미지·PDF 도구 177개를 한곳에 모은 TadaFile. 이미지 압축, 크기 조절, 형식 변환부터 PDF 합치기, 분할, 변환까지 할 수 있어요. 그중 165개는 브라우저에서 실행되어 파일이 업로드되지 않아요. 가입 없음.',
     badge: '',
     title: '이미지와 PDF를 위한 무료 도구',
     subtitle:

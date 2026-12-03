@@ -33,8 +33,11 @@ describe('collection pages', () => {
         // The description states the number of tools: it must match the page
         const count = hub.groups.reduce((n, g) => n + g.slugs.length, 0);
         expect(Number(page.description.match(/\d+/)?.[0]), `${lang} ${hub.slug}`).toBe(count);
-        // Short enough to show whole in search results (Japanese and Korean characters are about twice as wide)
-        expect(page.description.length, `${lang} ${hub.slug} description`).toBeLessThanOrEqual(['ja', 'ko'].includes(lang) ? 90 : 160);
+        // Long enough that Bing doesn't call it too short (it counts characters, in every language), and short enough to
+        // show whole in search results (Google shows about 120 Japanese or Korean characters, 160 Latin ones)
+        const { length } = [...page.description];
+        expect(length, `${lang} ${hub.slug} description`).toBeGreaterThanOrEqual(100);
+        expect(length, `${lang} ${hub.slug} description`).toBeLessThanOrEqual(['ja', 'ko'].includes(lang) ? 140 : 160);
       }
     }
   });
