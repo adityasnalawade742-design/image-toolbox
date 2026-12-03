@@ -3,6 +3,7 @@ import type { LocalizedHomeData } from '../types';
 export const jaHome: LocalizedHomeData = {
   hero: {
     seoTitle: '無料のオンライン画像・PDFツール',
+    seoDescription: 'TadaFileは、画像とPDFのための177の無料ツール集です。画像の圧縮やサイズ変更、形式変換、背景削除、PDFの結合・分割・編集まで、登録なしで使えます。165のツールはブラウザー内で動くので、ファイルは端末から出ません。',
     badge: '',
     title: '画像とPDFの無料ツール',
     subtitle:
