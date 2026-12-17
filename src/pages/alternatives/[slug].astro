@@ -1,0 +1,104 @@
+---
+// One comparison: TadaFile next to a well-known tool, with where every fact about that tool comes from
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolIcon from '../../components/shared/ToolIcon.astro';
+import { TOOLS, SERVER_TOOLS } from '../../config/tools';
+import { CATEGORY_INK } from '../../config/inks';
+import { SITE_CONFIG } from '../../config/site';
+import { getAllLocalizedTools } from '../../i18n/tools';
+import { getBreadcrumbSchema } from '../../lib/seo/schema';
+import { allAlternatives } from '../../lib/alternatives';
+import { guideDate } from '../../lib/guides';
+
+export async function getStaticPaths() {
+  const pages = await allAlternatives();
+  return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+const { title, description, competitor, competitorUrl, checked, sources, tools } = page.data;
+const url = `${SITE_CONFIG.url}/alternatives/${page.id}`;
+const checkedIso = checked.toISOString().split('T')[0];
+const locTools = getAllLocalizedTools('en');
+const linked = tools.map((slug) => TOOLS.find((t) => t.slug === slug)!);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    dateModified: checkedIso,
+    author: { '@type': 'Person', name: SITE_CONFIG.operator, url: `${SITE_CONFIG.url}/about` },
+    publisher: { '@type': 'Organization', name: SITE_CONFIG.name, url: SITE_CONFIG.url },
+    mainEntityOfPage: url,
+    inLanguage: 'en',
+  },
+  getBreadcrumbSchema([
+    { name: 'Home', url: `${SITE_CONFIG.url}/` },
+    { name: 'Compare', url: `${SITE_CONFIG.url}/alternatives` },
+    { name: title, url },
+  ]),
+];
+---
+
+<BaseLayout title={`${title} | ${SITE_CONFIG.name}`} description={description} canonicalUrl={url} alternates={false} jsonLd={jsonLd}>
+  <article class="max-w-[46rem] space-y-8">
+    <header class="space-y-3">
+      <nav aria-label="Breadcrumb" class="-my-1.5 flex flex-wrap items-center gap-x-2 text-[14px] text-graphite">
+        <a href="/" class="inline-flex items-center min-h-[36px] text-ink hover:underline">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/alternatives" class="inline-flex items-center min-h-[36px] text-ink hover:underline">Compare</a>
+      </nav>
+      <h1 class="font-condensed font-bold text-[34px] sm:text-[48px] leading-[1.02] tracking-[-0.01em] text-ink">{title}</h1>
+      <p class="text-[14px] text-graphite" data-measure>
+        By <a href="/about" class="text-ink underline hover:no-underline">{SITE_CONFIG.operator}</a>, who makes {SITE_CONFIG.name} ·
+        Checked <time datetime={checkedIso}>{guideDate(checked)}</time>
+      </p>
+    </header>
+    <div class="prose-sheet">
+      <Content />
+    </div>
+
+    <section aria-labelledby="alt-sources" class="space-y-3 rounded-md border border-pencil bg-paper-bright p-5">
+      <h2 id="alt-sources" class="font-condensed font-bold text-[22px] leading-tight text-ink">Where these facts come from</h2>
+      <p class="text-[15px] leading-relaxed text-body">
+        What this page says about {competitor} comes from its own pages, checked on {guideDate(checked)}. Plans and limits
+        change, so check them before you decide:
+      </p>
+      <ul class="list-disc pl-5 space-y-1 text-[15px]">
+        {sources.map((s) => (
+          <li><a href={s.url} rel="nofollow noopener" target="_blank" class="text-ink underline hover:no-underline">{s.label}</a></li>
+        ))}
+      </ul>
+      <p class="text-[14px] leading-relaxed text-graphite">
+        {competitor} is a trademark of its owner. {SITE_CONFIG.name} is not affiliated with or endorsed by {competitor}. If
+        something here is out of date or wrong, <a href="/contact" class="text-ink underline hover:no-underline">tell us</a> and we'll fix it.
+        Visit <a href={competitorUrl} rel="nofollow noopener" target="_blank" class="text-ink underline hover:no-underline">{competitor}'s website</a>.
+      </p>
+    </section>
+
+    <section aria-labelledby="alt-tools" class="space-y-3">
+      <h2 id="alt-tools" class="font-condensed font-bold text-[26px] leading-tight text-ink border-b-2 border-ink pb-2">Try it</h2>
+      <ul class="grid sm:grid-cols-2 gap-x-5 gap-y-1">
+        {linked.map((tool) => (
+          <li>
+            <a href={`/${tool.slug}`} class="group flex items-start gap-3.5 rounded-md p-3 hover:bg-paper-stock transition-colors">
+              <span class:list={['w-10 h-10 shrink-0 rounded-md flex items-center justify-center', CATEGORY_INK[tool.category].tint]} aria-hidden="true">
+                <ToolIcon name={tool.iconName} class="w-5 h-5" />
+              </span>
+              <span class="min-w-0">
+                <span class="block text-[16px] font-semibold text-ink group-hover:underline">{locTools[tool.slug]?.name || tool.name}</span>
+                <span class="block text-[14px] leading-snug text-graphite">{locTools[tool.slug]?.tagline || tool.description}</span>
+                {SERVER_TOOLS.has(tool.slug) && <span class="mt-1 inline-block rounded-xs border border-pencil px-1.5 text-[12px] text-graphite">Uses our server</span>}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <p class="text-[15px]"><a href="/alternatives" class="text-ink underline hover:no-underline">More comparisons</a></p>
+  </article>
+</BaseLayout>

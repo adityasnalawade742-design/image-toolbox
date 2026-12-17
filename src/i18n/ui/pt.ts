@@ -40,6 +40,7 @@ export const ptUi: Record<string, string> = {
   'consent.privacy': 'Política de privacidade',
   'footer.cookieSettings': 'Configurações de cookies',
   'footer.guides': 'Guias',
+  'footer.compare': 'Comparações',
   'footer.about': 'Sobre',
   'footer.contact': 'Contato',
   'footer.privacyPolicy': 'Privacidade',

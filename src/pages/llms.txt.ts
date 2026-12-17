@@ -6,6 +6,7 @@ import { HUBS } from '../config/hubs';
 import { enHubs } from '../i18n/hubs/en';
 import { SUPPORTED_LOCALES } from '../i18n/locales';
 import { allGuides } from '../lib/guides';
+import { allAlternatives } from '../lib/alternatives';
 
 /**
  * /llms.txt (llmstxt.org): a plain summary of the site for AI assistants and answer engines, built from the same
@@ -42,6 +43,12 @@ export const GET: APIRoute = async () => {
   if (guides.length) {
     lines.push('## Guides', '');
     for (const g of guides) lines.push(`- [${g.data.title}](${base}/guides/${g.id}): ${g.data.description}`);
+    lines.push('');
+  }
+  const alternatives = await allAlternatives();
+  if (alternatives.length) {
+    lines.push('## Comparisons with other tools', '');
+    for (const a of alternatives) lines.push(`- [${a.data.title}](${base}/alternatives/${a.id}): ${a.data.description}`);
     lines.push('');
   }
   lines.push(

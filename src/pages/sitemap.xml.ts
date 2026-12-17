@@ -5,6 +5,7 @@ import { HUBS } from '../config/hubs';
 import { SUPPORTED_LOCALES } from '../i18n/locales';
 import type { SupportedLocale } from '../i18n/types';
 import { allGuides } from '../lib/guides';
+import { allAlternatives } from '../lib/alternatives';
 
 export const GET: APIRoute = async () => {
   const baseUrl = SITE_CONFIG.url.replace(/\/$/, '');
@@ -49,6 +50,13 @@ export const GET: APIRoute = async () => {
   if (guides.length) urls.push({ loc: `${baseUrl}/guides`, lastmod: now, changefreq: 'weekly', priority: '0.6' });
   for (const g of guides) {
     urls.push({ loc: `${baseUrl}/guides/${g.id}`, lastmod: (g.data.updated ?? g.data.published).toISOString().split('T')[0], changefreq: 'monthly', priority: '0.6' });
+  }
+
+  // Comparison pages (English only), dated by when their facts were checked
+  const alternatives = await allAlternatives();
+  if (alternatives.length) urls.push({ loc: `${baseUrl}/alternatives`, lastmod: now, changefreq: 'monthly', priority: '0.6' });
+  for (const a of alternatives) {
+    urls.push({ loc: `${baseUrl}/alternatives/${a.id}`, lastmod: a.data.checked.toISOString().split('T')[0], changefreq: 'monthly', priority: '0.6' });
   }
 
   // 3. Localized Homepages (8 locales)

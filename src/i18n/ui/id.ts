@@ -40,6 +40,7 @@ export const idUi: Record<string, string> = {
   'consent.privacy': 'Kebijakan privasi',
   'footer.cookieSettings': 'Pengaturan cookie',
   'footer.guides': 'Panduan',
+  'footer.compare': 'Perbandingan',
   'footer.about': 'Tentang',
   'footer.contact': 'Kontak',
   'footer.privacyPolicy': 'Privasi',

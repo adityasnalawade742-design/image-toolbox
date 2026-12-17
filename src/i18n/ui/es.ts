@@ -40,6 +40,7 @@ export const esUi: Record<string, string> = {
   'consent.privacy': 'Política de privacidad',
   'footer.cookieSettings': 'Configuración de cookies',
   'footer.guides': 'Guías',
+  'footer.compare': 'Comparativas',
   'footer.about': 'Acerca de',
   'footer.contact': 'Contacto',
   'footer.privacyPolicy': 'Privacidad',
