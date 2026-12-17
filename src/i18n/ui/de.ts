@@ -40,6 +40,7 @@ export const deUi: Record<string, string> = {
   'consent.privacy': 'Datenschutzerklärung',
   'footer.cookieSettings': 'Cookie-Einstellungen',
   'footer.guides': 'Ratgeber',
+  'footer.compare': 'Vergleiche',
   'footer.about': 'Über uns',
   'footer.contact': 'Kontakt',
   'footer.privacyPolicy': 'Datenschutz',

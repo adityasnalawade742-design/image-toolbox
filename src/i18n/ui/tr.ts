@@ -40,6 +40,7 @@ export const trUi: Record<string, string> = {
   'consent.privacy': 'Gizlilik politikası',
   'footer.cookieSettings': 'Çerez ayarları',
   'footer.guides': 'Rehberler',
+  'footer.compare': 'Karşılaştırmalar',
   'footer.about': 'Hakkında',
   'footer.contact': 'İletişim',
   'footer.privacyPolicy': 'Gizlilik',

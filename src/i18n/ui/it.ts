@@ -40,6 +40,7 @@ export const itUi: Record<string, string> = {
   'consent.privacy': 'Informativa sulla privacy',
   'footer.cookieSettings': 'Impostazioni cookie',
   'footer.guides': 'Guide',
+  'footer.compare': 'Confronti',
   'footer.about': 'Chi siamo',
   'footer.contact': 'Contatti',
   'footer.privacyPolicy': 'Privacy',

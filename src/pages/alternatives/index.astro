@@ -1,0 +1,50 @@
+---
+// The list of comparison pages
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../config/site';
+import { getBreadcrumbSchema } from '../../lib/seo/schema';
+import { allAlternatives } from '../../lib/alternatives';
+
+const pages = await allAlternatives();
+const url = `${SITE_CONFIG.url}/alternatives`;
+const description = 'How TadaFile compares with TinyPNG, iLovePDF, Smallpdf, remove.bg and others: what is free, what gets uploaded, and when the other tool is better.';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Compare TadaFile',
+    description,
+    url,
+    inLanguage: 'en',
+    hasPart: pages.map((p) => ({ '@type': 'Article', headline: p.data.title, url: `${url}/${p.id}` })),
+  },
+  getBreadcrumbSchema([
+    { name: 'Home', url: `${SITE_CONFIG.url}/` },
+    { name: 'Compare', url },
+  ]),
+];
+---
+
+<BaseLayout title={`Compare TadaFile with other tools | ${SITE_CONFIG.name}`} description={description} canonicalUrl={url} alternates={false} jsonLd={jsonLd}>
+  <div class="max-w-[46rem] space-y-8">
+    <header class="space-y-3">
+      <nav aria-label="Breadcrumb" class="-my-1.5 flex items-center gap-2 text-[14px] text-graphite">
+        <a href="/" class="inline-flex items-center min-h-[36px] text-ink hover:underline">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Compare</span>
+      </nav>
+      <h1 class="font-condensed font-bold text-[34px] sm:text-[48px] leading-[1.02] tracking-[-0.01em] text-ink">Compare TadaFile with other tools</h1>
+      <p class="text-[17px] leading-relaxed text-body">{description}</p>
+    </header>
+    <ul class="divide-y divide-pencil border-y border-ink">
+      {pages.map((p) => (
+        <li>
+          <a href={`/alternatives/${p.id}`} class="group block py-5 space-y-1.5">
+            <h2 class="font-condensed font-bold text-[24px] leading-tight text-ink group-hover:underline">{p.data.title}</h2>
+            <p class="text-[16px] leading-snug text-body">{p.data.description}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
