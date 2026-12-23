@@ -3,13 +3,13 @@
 // (scripts/sitemap-lastmod.mjs); this sends that list once the new site, and its key file, are live.
 //
 //   node scripts/indexnow.mjs          changed pages from the last build
-//   node scripts/indexnow.mjs --all    every page in the sitemap (first submission)
+//   node scripts/indexnow.mjs --all    every page in both sitemaps (first submission)
 //   node scripts/indexnow.mjs --dry    show what would be sent
 //
 // It never fails a deploy: problems are reported and the list is kept for the next run.
 import fs from 'fs';
 import path from 'path';
-import { INDEXNOW_PENDING } from './sitemap-lastmod.mjs';
+import { INDEXNOW_PENDING, SITEMAPS } from './sitemap-lastmod.mjs';
 
 const SITE = (process.env.PUBLIC_SITE_URL || 'https://tadafile.com').replace(/\/$/, '');
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
@@ -24,7 +24,7 @@ function readKey() {
 
 function urlsToSend() {
   if (args.has('--all')) {
-    const xml = fs.readFileSync('dist/sitemap.xml', 'utf8');
+    const xml = SITEMAPS.map((f) => fs.readFileSync(path.join('dist', f), 'utf8')).join('');
     return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   }
   if (!fs.existsSync(INDEXNOW_PENDING)) return null;
