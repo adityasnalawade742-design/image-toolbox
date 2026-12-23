@@ -7,6 +7,7 @@ import Footer from '../components/layout/Footer.astro';
 import { LanguageBanner } from '../components/layout/LanguageBanner';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
 import { getHreflangLinks, SUPPORTED_LOCALES } from '../i18n/locales';
+import { googleIndexed } from '../config/googleIndex';
 import '../styles/global.css';
 
 interface Props {
@@ -30,7 +31,8 @@ const {
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const hreflangLinks = alternates ? getHreflangLinks(currentSlug, SITE_CONFIG.url) : [];
+const forGoogle = googleIndexed(lang, currentSlug);
+const hreflangLinks = alternates && forGoogle ? getHreflangLinks(currentSlug, SITE_CONFIG.url) : [];
 const currentCanonical = canonicalUrl || `${SITE_CONFIG.url}${Astro.url.pathname}`;
 ---
 
@@ -47,6 +49,8 @@ const currentCanonical = canonicalUrl || `${SITE_CONFIG.url}${Astro.url.pathname
     <meta name="description" content={description} />
     <meta name="author" content={SITE_CONFIG.author} />
     <link rel="canonical" href={currentCanonical} />
+    <!-- Google only; other search engines may list the page (src/config/googleIndex.ts) -->
+    {!forGoogle && <meta name="googlebot" content="noindex" />}
     
     <!-- Hreflang Multi-Country Internationalization -->
     {hreflangLinks.map((link) => (

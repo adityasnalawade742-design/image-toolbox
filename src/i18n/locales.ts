@@ -1,4 +1,5 @@
 import type { LocaleInfo, SupportedLocale } from './types.ts';
+import { googleIndexed } from '../config/googleIndex.ts';
 
 export const SUPPORTED_LOCALES: Record<SupportedLocale, LocaleInfo> = {
   en: { code: 'en', name: 'English', nativeName: 'English', flag: '🇺🇸', hrefLang: 'en' },
@@ -15,6 +16,7 @@ export const SUPPORTED_LOCALES: Record<SupportedLocale, LocaleInfo> = {
 
 export const DEFAULT_LOCALE: SupportedLocale = 'en';
 
+/** The page's versions for Google, leaving out those hidden from it; none when English is the only one left */
 export function getHreflangLinks(currentSlug: string = '', baseUrl?: string) {
   const cleanBase = (baseUrl || (typeof process !== 'undefined' && process.env?.PUBLIC_SITE_URL) || 'https://tadafile.com').replace(/\/$/, '');
   const cleanSlug = currentSlug.replace(/^\//, '');
@@ -27,11 +29,13 @@ export function getHreflangLinks(currentSlug: string = '', baseUrl?: string) {
 
   // Localized routes
   for (const locale of Object.keys(SUPPORTED_LOCALES) as SupportedLocale[]) {
-    if (locale === 'en') continue;
+    if (locale === 'en' || !googleIndexed(locale, cleanSlug)) continue;
     // No trailing slash: the site serves every page, language home pages included, without one
     const locPath = cleanSlug ? `/${locale}/${cleanSlug}` : `/${locale}`;
     links.push({ lang: locale, href: `${cleanBase}${locPath}` });
   }
+
+  if (links.length === 1) return [];
 
   // x-default points to default English route
   links.push({ lang: 'x-default', href: `${cleanBase}${defaultPath}` });

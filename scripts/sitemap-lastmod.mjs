@@ -11,6 +11,8 @@ import path from 'path';
 const DIST = path.resolve('dist');
 const SITE = (process.env.PUBLIC_SITE_URL || 'https://tadafile.com').replace(/\/$/, '');
 const STATE_FILE = 'sitemap-state.json';
+// The pages Google may index, and the translations listed for other search engines (src/config/googleIndex.ts)
+export const SITEMAPS = ['sitemap.xml', 'sitemap-languages.xml'];
 export const INDEXNOW_PENDING = path.resolve('.cache/indexnow-pending.json');
 
 function pageFile(loc) {
@@ -48,9 +50,8 @@ async function liveState() {
 }
 
 export async function setSitemapDates() {
-  const sitemapPath = path.join(DIST, 'sitemap.xml');
-  if (!fs.existsSync(sitemapPath)) return;
-  let xml = fs.readFileSync(sitemapPath, 'utf8');
+  const files = SITEMAPS.map((f) => path.join(DIST, f)).filter((f) => fs.existsSync(f));
+  if (!files.length) return;
   const today = new Date().toISOString().slice(0, 10);
   const previous = await liveState();
   // Publishing without it would date every page today and skip telling search engines what changed: stop instead
@@ -60,7 +61,7 @@ export async function setSitemapDates() {
   const state = {};
   let changed = 0;
   const changedUrls = [];
-  xml = xml.replace(/<url>([\s\S]*?)<\/url>/g, (block, inner) => {
+  const dated = (xml) => xml.replace(/<url>([\s\S]*?)<\/url>/g, (block, inner) => {
     const loc = (inner.match(/<loc>([^<]+)<\/loc>/) || [])[1];
     const file = loc && pageFile(loc);
     if (!file || !fs.existsSync(file)) return block;
@@ -75,7 +76,7 @@ export async function setSitemapDates() {
     const withoutDate = inner.replace(/\s*<lastmod>[^<]*<\/lastmod>/, '');
     return `<url>${withoutDate.replace(/(<\/loc>)/, `$1\n    <lastmod>${date}</lastmod>`)}</url>`;
   });
-  fs.writeFileSync(sitemapPath, xml);
+  for (const file of files) fs.writeFileSync(file, dated(fs.readFileSync(file, 'utf8')));
   fs.writeFileSync(path.join(DIST, STATE_FILE), JSON.stringify(state));
   // Pages to tell search engines about after the deploy (scripts/indexnow.mjs). Kept outside dist, so it isn't published
   fs.mkdirSync(path.dirname(INDEXNOW_PENDING), { recursive: true });
