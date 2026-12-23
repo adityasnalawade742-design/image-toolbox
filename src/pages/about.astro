@@ -45,6 +45,12 @@ const adsEnabled = Boolean(import.meta.env.PUBLIC_ADSENSE_CLIENT);
     {name} is built and maintained by {SITE_CONFIG.operator} in {SITE_CONFIG.operatorCountry}. The code is open source under the
     AGPL-3.0 license: you can <a href={SITE_CONFIG.sourceUrl} rel="noopener">read it, check what it does, and suggest changes</a>.
   </p>
+  {/* Required for the free listing. The picture is our own copy, so no visitor data goes to another site. */}
+  <p>
+    <a href="https://www.opensourcealternatives.to" rel="nofollow noopener" style="display:inline-block;max-width:100%">
+      <img src="/badge-osa.svg" alt="As seen on Open Source Alternatives" width="378" height="28" loading="lazy" style="display:block;max-width:100%;height:auto" />
+    </a>
+  </p>
 
   <h2>Keeping it free</h2>
   <p>
